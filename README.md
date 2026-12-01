@@ -63,7 +63,7 @@ python3 bridge.py
 
 不想用向导的话，也可以手动 `cp config.example.json config.json` 再按下面的配置说明填写。
 
-macOS 也可以直接双击 `start.command`。
+macOS 也可以直接双击 `start.command`。如果从 GitHub 下载的压缩包丢了执行权限，先跑一次 `chmod +x start.command`。
 
 `config.json` 含账号密码，程序会自动设为 600 权限，**不要提交到 Git、不要发给别人**。仓库里只有脱敏的 `config.example.json`。
 
