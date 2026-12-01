@@ -1,0 +1,25 @@
+{
+  "panasonic": {
+    "username": "松下智能家电账号（手机号）",
+    "password": "松下智能家电密码",
+    "model_hint": "35ZDP2C",
+    "device_id": "",
+    "device_name": "",
+    "device_subtype": "",
+    "resolved_token": "",
+    "protocol": "AUTO"
+  },
+  "bemfa": {
+    "uid": "巴法云控制台复制的 32 位私钥 UID",
+    "topic": "巴法云里该设备的实际主题名（新风机模型以 023 结尾，老风扇以 003 结尾）"
+  },
+  "options": {
+    "poll_interval": 30,
+    "command_delay": 2,
+    "speed_on_voice": {},
+    "relogin_hours": 0,
+    "web_port": 8765,
+    "log_level": "INFO",
+    "log_file": "bridge.log"
+  }
+}
