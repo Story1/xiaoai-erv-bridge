@@ -255,9 +255,10 @@ class Bridge:
     def _decode_command(self, message: str) -> tuple[bool | None, int | None]:
         """把小爱/巴法云下发的指令解成 (开关, 档位)。
 
-        同时兼容：
-        - 老 003 风扇文本格式：on / off / on#1~4
-        - 新 023 新风机 JSON 格式：{"on":true,"mode":"manual","v":3}
+        实际部署使用：
+        - 003 风扇文本格式：on / off / on#1~4（小爱档位指令走这个）
+        另外兼容 023 新风机的 JSON 格式 {"on":true,"mode":"manual","v":3}，
+        但 023 模型不被米家/小爱语音能力集支持，不要用它做主题。
         """
         text = (message or "").strip()
         lowered = text.lower()
