@@ -420,7 +420,7 @@ pre{{white-space:pre-wrap;word-break:break-all;color:#b9bcc5;font-size:12px;line
 
         next_login = (time.time() + self.relogin_hours * 3600
                       if self.relogin_hours > 0 else float("inf"))
-        LOG.info("桥接已启动，对小爱说：打开新风 / 新风调到二档 / 关闭新风")
+        LOG.info("桥接已启动，对小爱说：打开风扇 / 风扇调到二档 / 关闭风扇")
         try:
             while not self._stop.wait(1):
                 if time.time() >= next_login:
