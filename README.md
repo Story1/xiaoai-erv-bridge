@@ -72,6 +72,67 @@ macOS 也可以直接双击 `start.command`。如果从 GitHub 下载的压缩�
 
 启动后本机可打开状态页：<http://127.0.0.1:8765>。页面能看当前状态、运行日志，也能点按钮测试开关/档位。
 
+### 开机自启（macOS，可选）
+
+`python3 bridge.py` 关掉终端就停了。想开机自动跑，用 LaunchAgent。
+
+仓库里带了 `enable-autostart.command`：双击它，会依次停掉正在跑的手动实例、把服务注册给 launchd、再验证状态页。首次使用先确认脚本里的 `LABEL` 和 plist 路径跟你本机一致——换机器或改了目录就得跟着改。它会在没有配置时自动生成 plist，所以新机器直接双击即可。从 GitHub 下载后如果丢了执行权限，先 `chmod +x enable-autostart.command`。
+
+想手动配置的话，新建 `~/Library/LaunchAgents/com.xiaomi.erv.bridge.plist`：
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.xiaomi.erv.bridge</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/换成你的路径/xiaoai-erv-bridge/bridge.py</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/换成你的路径/xiaoai-erv-bridge</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    <key>Umask</key>
+    <integer>63</integer>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/换成你的路径/xiaoai-erv-bridge/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/换成你的路径/xiaoai-erv-bridge/launchd.err.log</string>
+</dict>
+</plist>
+```
+
+然后加载并确认：
+
+```bash
+plutil -lint ~/Library/LaunchAgents/com.xiaomi.erv.bridge.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.xiaomi.erv.bridge.plist
+launchctl list | grep xiaomi.erv        # 第二列是 PID 就说明在跑
+```
+
+几个要点：
+
+- `KeepAlive` 让进程挂掉后自动重启，`ThrottleInterval` 防止配置填错时疯狂重试。
+- `WorkingDirectory` 必须设，程序按相对路径读 `config.json`。
+- 用绝对路径的 `/usr/bin/python3`，launchd 环境里没有你 shell 的 PATH。
+- 临时停掉：`launchctl bootout gui/$(id -u)/com.xiaomi.erv.bridge`；恢复：把 `bootstrap` 再跑一次。
+- 改了代码或配置，得先 `bootout` 再 `bootstrap`，否则跑的还是旧进程。
+
+> 如果你在 WorkBuddy 这类沙箱环境里让 AI 帮你配，`launchctl bootstrap` 会报 `Input/output error`——沙箱没有注册 launchd 服务的权限，必须自己在终端里跑一次。
+
 ---
 
 ## 三、对小爱说的话
