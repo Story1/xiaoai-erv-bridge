@@ -1,0 +1,18 @@
+# 含真实账号密码与设备 token，绝不提交
+config.json
+
+# 运行日志
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# 编辑器
+.idea/
+.vscode/
